@@ -284,14 +284,11 @@ main { flex: 1; padding: 0 var(--pad); }
 @keyframes spark { 0% { opacity: 1; transform: translate(-50%, -50%) scale(.3) rotate(0); } 100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1) rotate(120deg); } }
 
 @media (max-width: 720px) {
-  .hero { grid-template-columns: 170px minmax(0, 1fr); gap: 22px; align-items: start; }
-  .tilt { width: 170px; }
-  .hello { font-size: clamp(2.4rem, 8.6vw, 4.4rem); }
-}
-@media (max-width: 480px) {
-  .hero { grid-template-columns: 118px minmax(0, 1fr); gap: 16px; }
-  .tilt { width: 118px; }
-  .hello { font-size: clamp(2rem, 9.5vw, 2.6rem); margin-bottom: 18px; }
+  .hero { grid-template-columns: minmax(120px, 40%) minmax(0, 1fr); gap: 18px; align-items: stretch; }
+  .tilt { width: auto; justify-self: stretch; height: 100%; }
+  .tilt-inner { aspect-ratio: auto; height: 100%; min-height: 240px; }
+  .tilt-inner img { object-position: 46% 12% !important; }
+  .hello { font-size: clamp(2.2rem, 9vw, 4.4rem); margin-bottom: 18px; }
   .hero .statement { font-size: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { .tilt-inner { transition: none; } .spark { display: none; } }
@@ -406,8 +403,66 @@ body { overflow-x: clip; }
 .st-icon { z-index: 1; }
 
 .facts .wide { grid-column: span 2; }
-@media (max-width: 560px) { .facts .wide { grid-column: auto; } }
+@media (max-width: 560px) { .facts .wide { grid-column: 1 / -1; } }
 
 /* Home portrait: cut-out photo on a galaxy gradient */
 .tilt-inner { background: radial-gradient(ellipse 90% 70% at 25% 10%, rgba(150,110,230,.85), transparent 70%), radial-gradient(ellipse 90% 70% at 90% 100%, rgba(170,50,90,.8), transparent 70%), linear-gradient(160deg, #3a2a6e, #1c1530); }
 :root[data-theme="light"] .tilt-inner { background: radial-gradient(ellipse 90% 70% at 25% 10%, rgba(190,165,245,.95), transparent 70%), radial-gradient(ellipse 90% 70% at 90% 100%, rgba(235,150,175,.9), transparent 70%), linear-gradient(160deg, #d9ccf5, #f0d4de); }
+
+/* Draggable logo band */
+.marquee.js { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.marquee.js.dragging { cursor: grabbing; }
+.marquee.js .logos { animation: none; will-change: transform; }
+.marquee.js:hover .logos { animation-play-state: running; }
+.marquee img { -webkit-user-drag: none; user-drag: none; pointer-events: none; }
+
+/* Client industries; logos no longer highlight on hover */
+.logos li { flex-direction: column; align-items: center; gap: 8px; }
+.logos .lg { height: 44px; display: flex; align-items: center; }
+.logos .ind { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.logos li:hover img { opacity: .62; }
+:root[data-theme="light"] .logos li:hover img { opacity: .6; }
+
+/* Clearer clickable project cards */
+.project { position: relative; cursor: pointer; }
+.project .thumb { position: relative; transition: transform .3s ease, box-shadow .3s ease; }
+.project:hover .thumb { transform: translateY(-4px); box-shadow: 0 18px 40px var(--shadow); }
+.project:focus-visible { outline: none; }
+.project:focus-visible .thumb { transform: translateY(-4px); box-shadow: 0 18px 40px var(--shadow), 0 0 0 2px var(--accent); }
+.project .thumb::after { content: ""; position: absolute; right: 14px; bottom: 14px; width: 44px; height: 44px; border-radius: 50%; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121316' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M9 7h8v8'/%3E%3C/svg%3E") center / 20px no-repeat; opacity: 0; transform: translate(6px, 6px) scale(.8); transition: opacity .3s ease, transform .3s ease; pointer-events: none; }
+.project:hover .thumb::after, .project:focus-visible .thumb::after { opacity: 1; transform: none; }
+.project h3 { display: inline-block; background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .3s ease, color .2s; }
+.project:hover h3, .project:focus-visible h3 { color: var(--accent); background-size: 100% 1px; }
+.project p { margin-top: 4px; }
+@media (hover: none) { .project .thumb::after { opacity: .95; transform: none; width: 38px; height: 38px; } }
+@media (prefers-reduced-motion: reduce) { .project:hover .thumb { transform: none; } }
+
+.project .card-meta { margin-top: 14px; font-size: 13px; color: var(--muted); }
+.project .card-meta + h3 { margin-top: 2px; }
+
+/* Smaller project cards: two per row on wider screens */
+.projects { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 44px 28px; }
+.project .thumb { aspect-ratio: 16 / 10; }
+.project h3 { font-size: .95rem; }
+.project p { font-size: 13.5px; }
+@media (max-width: 560px) { .projects { gap: 36px; } .project .thumb { aspect-ratio: 16 / 9; } }
+
+/* What I do: use the full content width */
+.whatido { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 5vw, 72px); }
+.whatido .label, .whatido .statement, .whatido .textlink { grid-column: 1 / -1; }
+.whatido .statement { max-width: none; font-size: clamp(1.6rem, 3.8vw, 2.6rem); line-height: 1.2; }
+.whatido p.body, .whatido p.body + p.body { margin-top: 32px; max-width: none; }
+.whatido .textlink { justify-self: start; }
+@media (max-width: 720px) { .whatido { grid-template-columns: 1fr; } .whatido p.body + p.body { margin-top: 14px; } }
+
+/* What I do: single stacked column, full width */
+.whatido { display: block; }
+.whatido p.body { margin-top: 28px; max-width: none; }
+.whatido p.body + p.body { margin-top: 14px; }
+
+.how { margin-top: 48px; }
+.how h2 { font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 4px; }
+.how .points.icons { margin-top: 20px; }
+
+.stack .c1 { left: 22%; top: 14%; }
+.certs { padding-top: 0; }

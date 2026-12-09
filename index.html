@@ -11,7 +11,7 @@
   <script src="theme.js"></script>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="style.css?v=33">
   <script>
     try { var t = +localStorage.getItem('introAt') || 0; if (Date.now() - t < 30 * 60 * 1000) document.documentElement.classList.add('intro-seen'); else localStorage.setItem('introAt', String(Date.now())); } catch (e) {}
   </script>
@@ -55,16 +55,16 @@
         <p class="label">Worked with</p>
         <div class="marquee">
           <ul class="logos">
-            <li class="l-bmw"><img src="images/logos/bmw.png?v=4" alt="BMW"></li>
-            <li class="l-schwarz"><img src="images/logos/schwarz.png?v=4" alt="Schwarz Gruppe"></li>
-            <li class="l-bayer"><img src="images/logos/bayer.png?v=4" alt="Bayer"></li>
-            <li class="l-vodafone"><img src="images/logos/vodafone.png?v=4" alt="Vodafone"></li>
-            <li class="l-betterspace"><img src="images/logos/betterspace.png?v=4" alt="Betterspace"></li>
-            <li class="l-bmw dup" aria-hidden="true"><img src="images/logos/bmw.png?v=4" alt=""></li>
-            <li class="l-schwarz dup" aria-hidden="true"><img src="images/logos/schwarz.png?v=4" alt=""></li>
-            <li class="l-bayer dup" aria-hidden="true"><img src="images/logos/bayer.png?v=4" alt=""></li>
-            <li class="l-vodafone dup" aria-hidden="true"><img src="images/logos/vodafone.png?v=4" alt=""></li>
-            <li class="l-betterspace dup" aria-hidden="true"><img src="images/logos/betterspace.png?v=4" alt=""></li>
+            <li class="l-bmw"><span class="lg"><img src="images/logos/bmw.png?v=4" alt="BMW"></span></li>
+            <li class="l-schwarz"><span class="lg"><img src="images/logos/schwarz.png?v=4" alt="Schwarz Gruppe"></span></li>
+            <li class="l-bayer"><span class="lg"><img src="images/logos/bayer.png?v=4" alt="Bayer"></span></li>
+            <li class="l-vodafone"><span class="lg"><img src="images/logos/vodafone.png?v=4" alt="Vodafone"></span></li>
+            <li class="l-betterspace"><span class="lg"><img src="images/logos/betterspace.png?v=4" alt="Betterspace"></span></li>
+            <li class="l-bmw dup" aria-hidden="true"><span class="lg"><img src="images/logos/bmw.png?v=4" alt=""></span></li>
+            <li class="l-schwarz dup" aria-hidden="true"><span class="lg"><img src="images/logos/schwarz.png?v=4" alt=""></span></li>
+            <li class="l-bayer dup" aria-hidden="true"><span class="lg"><img src="images/logos/bayer.png?v=4" alt=""></span></li>
+            <li class="l-vodafone dup" aria-hidden="true"><span class="lg"><img src="images/logos/vodafone.png?v=4" alt=""></span></li>
+            <li class="l-betterspace dup" aria-hidden="true"><span class="lg"><img src="images/logos/betterspace.png?v=4" alt=""></span></li>
           </ul>
         </div>
       </section>
@@ -78,23 +78,27 @@
           <!-- Replace each .ph div with <img src="images/your-image.jpg" alt="..."> -->
           <a class="project" href="bmw-neue-klasse.html">
             <div class="thumb"><img src="images/bmw-hero.jpg" alt=""></div>
+            <p class="card-meta">BMW &nbsp;•&nbsp; Automotive</p>
             <h3>BMW Neue Klasse Display Concept Designs</h3>
             <p>High-fidelity concepts for the new BMW iDrive, from the Display Settings menu to core vehicle functions.</p>
           </a>
+          <a class="project" href="design-system.html">
+            <div class="thumb"><img src="images/design-system.jpg?v=1" alt=""></div>
+            <p class="card-meta">Schwarz Gruppe &nbsp;•&nbsp; E-Commerce</p>
+            <h3>Multi-brand design system</h3>
+            <p>Helped evolve a shared design system used by many retail brands across mobile, tablet and web.</p>
+          </a>
           <a class="project" href="betterspace.html">
             <div class="thumb"><img src="images/betterspace-hero.jpg?v=2" alt=""></div>
+            <p class="card-meta">Betterspace &nbsp;•&nbsp; Hospitality / Energy</p>
             <h3>Betterspace Energy Management Portal</h3>
             <p>A B2B portal that helps businesses manage their energy use.</p>
           </a>
           <a class="project" href="insights-platform.html">
             <div class="thumb"><div class="ph" style="--c1:#2f5559;--c2:#16282b"></div></div>
+            <p class="card-meta">Bayer &nbsp;•&nbsp; Pharmaceutical</p>
             <h3>Internal insights platform</h3>
-            <p>Bayer. Led research and design for a platform where employees capture and connect insights.</p>
-          </a>
-          <a class="project" href="design-system.html">
-            <div class="thumb"><img src="images/design-system.jpg?v=1" alt=""></div>
-            <h3>Multi-brand design system</h3>
-            <p>Schwarz Gruppe. Helped evolve a shared design system used by many retail brands across mobile, tablet and web.</p>
+            <p>Led research and design for a platform where employees capture and connect insights.</p>
           </a>
         </div>
       </section>
@@ -104,6 +108,7 @@
         <p class="statement">I bridge design and engineering <span class="dim">to deliver high-quality products that drive impact.</span></p>
         <p class="body">Over two years I've designed web and mobile products across e-commerce and retail, healthcare and automotive. I work across the full design lifecycle, from user research and journey mapping to prototyping and implementation.</p>
         <p class="body">Because I started as a mobile developer, I hand over implementation-ready designs. I check feasibility early, work closely with developers and review implementations before release.</p>
+        <p class="body">I've worked on a UI library for two years and on a multi-brand design system, so I'm comfortable building and maintaining design systems. I bring an analytical and empathetic approach to all of it.</p>
         <a class="textlink" href="about.html">About me</a>
       </section>
 
@@ -111,11 +116,11 @@
         <h2>Skills &amp; services</h2>
         <div class="group">
           <h3>Design</h3>
-          <ul class="tags"><li>UI/UX design</li><li>Mobile, tablet &amp; web design</li><li>Prototyping</li><li>AI prototyping</li><li>Figma</li></ul>
+          <ul class="tags"><li>Claude Code</li><li>UI/UX design</li><li>Mobile, tablet &amp; web design</li><li>AI prototyping</li><li>Figma</li></ul>
         </div>
         <div class="group">
           <h3>Research</h3>
-          <ul class="tags"><li>UX research</li><li>Journey mapping</li><li>Design thinking</li></ul>
+          <ul class="tags"><li>UX research</li><li>Interviews</li><li>Journey mapping</li><li>Thematic clustering</li><li>Workshop facilitation</li><li>Design studios</li><li>Design thinking</li></ul>
         </div>
         <div class="group">
           <h3>Design systems</h3>
@@ -128,6 +133,13 @@
         <div class="group">
           <h3>Ways of working</h3>
           <ul class="tags"><li>Stakeholder management</li><li>Coaching</li><li>Scrum</li></ul>
+        </div>
+      </section>
+
+      <section class="skills-block certs">
+        <h2>Certifications</h2>
+        <div class="group">
+          <ul class="tags"><li>Professional Scrum Master (PSM I)</li><li>Enterprise Design Thinking Practitioner</li><li>User Experience: The Beginner's Guide</li></ul>
         </div>
       </section>
 
@@ -166,5 +178,6 @@
     })();
   </script>
   <script src="hero.js"></script>
+  <script src="marquee.js"></script>
 </body>
 </html>
