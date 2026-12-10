@@ -307,9 +307,6 @@ body { overflow-x: clip; }
 .logos img { height: 30px; width: auto; display: block; opacity: .62; filter: invert(1); transition: opacity .25s; }
 :root[data-theme="light"] .logos img { filter: none; opacity: .6; }
 .logos li:hover img { opacity: 1; }
-.l-schwarz img { height: 40px; }
-.l-bayer img, .l-bmw img { height: 36px; }
-.l-vodafone img { height: 26px; }
 .l-betterspace img { height: 24px; }
 @media (prefers-reduced-motion: reduce) {
   .marquee { -webkit-mask-image: none; mask-image: none; }
