@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Multi-brand design system — Mariam Korashi</title>
-  <meta name="description" content="Schwarz Gruppe. Helped evolve a shared design system used by many retail brands across mobile, tablet and web.">
+  <meta name="description" content="Schwarz Gruppe. Helped evolve a shared design system used by many retail brands across all their platforms.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
   <script src="theme.js"></script>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=33">
+  <link rel="stylesheet" href="style.css?v=42">
 </head>
 <body>
   <header class="site-header">
@@ -36,9 +36,9 @@
       <div><dt>Client</dt><dd>Schwarz Gruppe</dd></div>
       <div><dt>Industry</dt><dd>E-Commerce</dd></div>
       <div><dt>My role</dt><dd>Design System Designer</dd></div>
-      <div><dt>Platforms</dt><dd>Mobile, tablet and web</dd></div>
+      <div><dt>Platforms</dt><dd>iOS, Android and web</dd></div>
       <div class="wide"><dt>Team</dt><dd>3 designers, plus 3 development squads: iOS, Android and Vue.js</dd></div>
-      <div><dt>My time on the project</dt><dd>3 months</dd></div>
+      <div><dt>Duration</dt><dd>Sept 2026 – Dec 2026</dd></div>
     </dl>
     <div class="project-body">
       <div class="project-side">
@@ -46,7 +46,7 @@
       </div>
       <div class="project-text">
         <h2>Story</h2>
-        <p>The client is the internal IT service provider of one of Germany's largest retail groups. The project was a multi-brand design system serving many retail brands and their own labels across mobile, tablet and web, so each brand could build consistent, scalable experiences on a shared foundation.</p>
+        <p>The project was a multi-brand design system serving many retail brands and their own labels across all their platforms, so each brand could build consistent, scalable experiences on a shared foundation.</p>
         <h2>Challenge</h2>
         <p>How do you let many retail brands and labels feel like themselves while they all build on one set of shared components, and keep every brand consistent as the system keeps growing?</p>
         <h2>My part</h2>
@@ -60,16 +60,32 @@
     </div>
     <section class="ds-block">
       <h2>Brands and themes</h2>
-      <p>The system serves many brands, and each brand has its own set of themes. Themes cover campaigns and seasons such as Black Friday, promotions and Christmas, and even sub-brands within the same brand. The same components appear in every theme, and the theme changes the colours, typography and other brand details.</p>
+      <p>The system serves many brands, and each brand has its own set of themes. Themes cover campaigns and seasons such as Black Friday, promotions and Christmas, and even sub-brands within the same brand. I also did the theming for light and dark modes. The same components appear in every theme, and the theme changes the colours, typography and other brand details.</p>
       <dl class="stats">
         <div><dd>9</dd><dt>brands on one shared system</dt></div>
         <div><dd>30+</dd><dt>themes for brands, campaigns and sub-brands</dt></div>
-        <div><dd>3</dd><dt>token layers: component, theme collection, primitive</dt></div>
       </dl>
+      <div class="theme-pair">
+        <figure>
+          <img src="images/ds-theme-light.jpg" alt="The same components shown in the light theme: headline, links, buttons and a price tag" loading="lazy">
+          <figcaption>Example: light theme</figcaption>
+        </figure>
+        <figure>
+          <img src="images/ds-theme-dark.jpg" alt="The same components shown in the dark Black Friday theme" loading="lazy">
+          <figcaption>Example: dark theme (Black Friday)</figcaption>
+        </figure>
+      </div>
+      <div class="price-pair">
+        <img src="images/ds-price-1.jpg" alt="Price component with a discount label and struck-through price" loading="lazy">
+        <img src="images/ds-price-2.jpg" alt="Price component with an Offers tag, discount label and struck-through price" loading="lazy">
+      </div>
+      <p class="fig-note">Example: price component variants</p>
     </section>
 
     <section class="ds-block">
-      <h2>Token structure</h2>
+      <details class="fold">
+        <summary><h2>Token structure</h2><span class="fold-hint" aria-hidden="true"></span></summary>
+        <div class="fold-body">
       <p>Components don't hold brand values. They read from a theme collection, and the theme collection points to primitive values.</p>
       <div class="tokens">
         <div class="tk"><strong>Component</strong><span>Buttons, inputs and the other building blocks</span></div>
@@ -78,6 +94,12 @@
         <svg class="tk-arrow" viewBox="0 0 12 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 1v24M1.5 20.5L6 25.5l4.5-5"/></svg>
         <div class="tk"><strong>Primitive value</strong><span>The raw colours, sizes and spacing</span></div>
       </div>
+      <figure class="ds-fig">
+        <img src="images/ds-brand-tokens.jpg?v=2" alt="Theme collection table in Figma: the same surface colour tokens resolving to different values in the Light, Promotion, Black Friday and Christmas themes" loading="lazy">
+        <figcaption>Example: the same token names resolve to different values in each theme</figcaption>
+      </figure>
+        </div>
+      </details>
     </section>
 
     <section class="ds-block">
