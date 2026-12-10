@@ -541,3 +541,10 @@ body { overflow-x: clip; }
 .compact .ds-fig { max-width: 440px; margin-top: 28px; }
 .compact .theme-pair + .theme-pair { margin-top: 24px; }
 .compact .theme-pair figcaption, .compact .ds-fig figcaption { font-size: 12px; margin-top: 8px; }
+
+/* Six-step process */
+@media (min-width: 861px) {
+  .steps.six { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 14px; }
+  .steps.six h3 { font-size: 14px; }
+  .steps.six p { font-size: 13px; }
+}
